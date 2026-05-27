@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>富爸爸财商教练 - 你的财务自由导师</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 启动画面 -->
+        <div id="splash" class="screen active">
+            <div class="splash-content">
+                <div class="logo">💰</div>
+                <h1>富爸爸财商教练</h1>
+                <p class="subtitle">基于《富爸爸穷爸爸》的财务自由之路</p>
+                <button id="start-btn" class="btn-primary">开始我的财商之旅</button>
+                <p class="hint">已有 <span id="user-count">12,847</span> 人正在学习</p>
+            </div>
+        </div>
+
+        <!-- 主界面 -->
+        <div id="main" class="screen">
+            <header class="app-header">
+                <div class="header-left">
+                    <span class="logo-small">💰</span>
+                    <span class="app-name">富爸爸财商教练</span>
+                </div>
+                <div class="header-right">
+                    <span class="streak">🔥 <span id="streak-days">3</span>天</span>
+                    <span class="coins">🪙 <span id="coin-count">150</span></span>
+                </div>
+            </header>
+
+            <nav class="tab-nav">
+                <button class="tab-btn active" data-tab="chat">
+                    <span class="tab-icon">💬</span>
+                    <span class="tab-label">对话</span>
+                </button>
+                <button class="tab-btn" data-tab="learn">
+                    <span class="tab-icon">📚</span>
+                    <span class="tab-label">学习</span>
+                </button>
+                <button class="tab-btn" data-tab="diagnosis">
+                    <span class="tab-icon">📊</span>
+                    <span class="tab-label">诊断</span>
+                </button>
+                <button class="tab-btn" data-tab="simulate">
+                    <span class="tab-icon">🎮</span>
+                    <span class="tab-label">模拟</span>
+                </button>
+                <button class="tab-btn" data-tab="profile">
+                    <span class="tab-icon">👤</span>
+                    <span class="tab-label">我的</span>
+                </button>
+            </nav>
+
+            <main class="tab-content">
+                <!-- 对话页 -->
+                <div id="chat-tab" class="tab-panel active">
+                    <div class="chat-container">
+                        <div id="chat-messages" class="chat-messages">
+                            <div class="message system">
+                                <div class="message-avatar">🎩</div>
+                                <div class="message-content">
+                                    <p>你好！我是你的财商教练。我基于《富爸爸穷爸爸》的理念来帮助你建立正确的金钱观。</p>
+                                    <p>你可以问我：</p>
+                                    <ul>
+                                        <li>什么是资产和负债？</li>
+                                        <li>我应该买房还是租房？</li>
+                                        <li>如何增加被动收入？</li>
+                                    </ul>
+                                    <p>或者告诉我你的财务困惑，我们一起分析！</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chat-input-area">
+                            <div class="quick-actions">
+                                <button class="quick-btn" data-topic="asset-liability">资产vs负债</button>
+                                <button class="quick-btn" data-topic="cashflow">现金流象限</button>
+                                <button class="quick-btn" data-topic="passive-income">被动收入</button>
+                                <button class="quick-btn" data-topic="house">买房决策</button>
+                            </div>
+                            <div class="input-row">
+                                <input type="text" id="chat-input" placeholder="输入你的问题或财务困惑..." maxlength="500">
+                                <button id="send-btn" class="btn-send">➤</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 学习页 -->
+                <div id="learn-tab" class="tab-panel">
+                    <div class="learn-header">
+                        <h2>📚 核心概念</h2>
+                        <p>掌握财商四力，走向财务自由</p>
+                    </div>
+                    <div class="concept-cards" id="concept-list">
+                        <!-- 动态生成 -->
+                    </div>
+                    <div class="progress-section">
+                        <h3>学习进度</h3>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="learn-progress" style="width: 0%"></div>
+                        </div>
+                        <p class="progress-text">已完成 <span id="completed-count">0</span> / <span id="total-concepts">12</span> 个概念</p>
+                    </div>
+                </div>
+
+                <!-- 诊断页 -->
+                <div id="diagnosis-tab" class="tab-panel">
+                    <div class="diagnosis-header">
+                        <h2>📊 财务诊断</h2>
+                        <p>了解你的财务状况，找到改进方向</p>
+                    </div>
+                    <div class="diagnosis-form" id="diagnosis-form">
+                        <div class="form-section">
+                            <h3>💵 月收入</h3>
+                            <div class="input-group">
+                                <label>工资收入</label>
+                                <input type="number" id="income-salary" placeholder="0" min="0">
+                                <span class="unit">元</span>
+                            </div>
+                            <div class="input-group">
+                                <label>副业/兼职收入</label>
+                                <input type="number" id="income-side" placeholder="0" min="0">
+                                <span class="unit">元</span>
+                            </div>
+                            <div class="input-group">
+                                <label>投资/被动收入</label>
+                                <input type="number" id="income-passive" placeholder="0" min="0">
+                                <span class="unit">元</span>
+                            </div>
+                        </div>
+                        <div class="form-section">
+                            <h3>💸 月支出</h3>
+                            <div class="input-group">
+                                <label>房租/房贷</label>
+                                <input type="number" id="expense-housing" placeholder="0" min="0">
+                                <span class="unit">元</span>
+                            </div>
+                            <div class="input-group">
+                                <label>日常生活</label>
+                                <input type="number" id="expense-daily" placeholder="0" min="0">
+                                <span class="unit">元</span>
+                            </div>
+                            <div class="input-group">
+                                <label>交通通讯</label>
+                                <input type="number" id="expense-transport" placeholder="0" min="0">
+                                <span class="unit">元</span>
+                            </div>
+                            <div class="input-group">
+                                <label>其他支出</label>
+                                <input type="number" id="expense-other" placeholder="0" min="0">
+                                <span class="unit">元</span>
+                            </div>
+                        </div>
+                        <div class="form-section">
+                            <h3>💼 资产负债</h3>
+                            <div class="input-group">
+                                <label>存款/现金</label>
+                                <input type="number" id="asset-cash" placeholder="0" min="0">
+                                <span class="unit">元</span>
+                            </div>
+                            <div class="input-group">
+                                <label>投资资产（股票/基金等）</label>
+                                <input type="number" id="asset-investment" placeholder="0" min="0">
+                                <span class="unit">元</span>
+                            </div>
+                            <div class="input-group">
+                                <label>房产市值（自住房不计）</label>
+                                <input type="number" id="asset-property" placeholder="0" min="0">
+                                <span class="unit">元</span>
+                            </div>
+                            <div class="input-group">
+                                <label>总负债</label>
+                                <input type="number" id="liability-total" placeholder="0" min="0">
+                                <span class="unit">元</span>
+                            </div>
+                        </div>
+                        <button id="analyze-btn" class="btn-primary btn-large">生成财务诊断报告</button>
+                    </div>
+                    <div class="diagnosis-result" id="diagnosis-result" style="display:none">
+                        <!-- 动态生成报告 -->
+                    </div>
+                </div>
+
+                <!-- 模拟页 -->
+                <div id="simulate-tab" class="tab-panel">
+                    <div class="simulate-header">
+                        <h2>🎮 决策模拟器</h2>
+                        <p>体验不同财务决策的长期影响</p>
+                    </div>
+                    <div class="scenario-cards" id="scenario-list">
+                        <!-- 动态生成 -->
+                    </div>
+                </div>
+
+                <!-- 我的页 -->
+                <div id="profile-tab" class="tab-panel">
+                    <div class="profile-header">
+                        <div class="profile-avatar">👤</div>
+                        <h2 id="profile-name">财商学习者</h2>
+                        <p id="profile-level">财商新手 ⭐</p>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <span class="stat-value" id="stat-days">3</span>
+                            <span class="stat-label">学习天数</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value" id="stat-concepts">2</span>
+                            <span class="stat-label">掌握概念</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value" id="stat-simulations">0</span>
+                            <span class="stat-label">完成模拟</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value" id="stat-coins">150</span>
+                            <span class="stat-label">金币</span>
+                        </div>
+                    </div>
+                    <div class="profile-section">
+                        <h3>🏆 成就</h3>
+                        <div class="achievements" id="achievements-list">
+                            <!-- 动态生成 -->
+                        </div>
+                    </div>
+                    <div class="profile-section">
+                        <h3>🧮 复利计算器</h3>
+                        <div class="calculator">
+                            <div class="input-group">
+                                <label>初始本金</label>
+                                <input type="number" id="calc-principal" placeholder="10000" min="0">
+                                <span class="unit">元</span>
+                            </div>
+                            <div class="input-group">
+                                <label>年化收益率</label>
+                                <input type="number" id="calc-rate" placeholder="8" min="0" max="100" step="0.1">
+                                <span class="unit">%</span>
+                            </div>
+                            <div class="input-group">
+                                <label>每月定投</label>
+                                <input type="number" id="calc-monthly" placeholder="1000" min="0">
+                                <span class="unit">元</span>
+                            </div>
+                            <div class="input-group">
+                                <label>投资年限</label>
+                                <input type="number" id="calc-years" placeholder="10" min="1" max="50">
+                                <span class="unit">年</span>
+                            </div>
+                            <button id="calc-btn" class="btn-primary">计算收益</button>
+                            <div id="calc-result" class="calc-result" style="display:none;margin-top:16px">
+                                <!-- 动态生成结果 -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="profile-section">
+                        <h3>⚙️ 设置</h3>
+                        <div class="setting-item">
+                            <span>每日提醒</span>
+                            <label class="switch">
+                                <input type="checkbox" id="setting-reminder" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <span>深色模式</span>
+                            <label class="switch">
+                                <input type="checkbox" id="setting-dark">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- 概念详情弹窗 -->
+        <div id="concept-modal" class="modal">
+            <div class="modal-content">
+                <button class="modal-close">&times;</button>
+                <div id="concept-detail"></div>
+            </div>
+        </div>
+
+        <!-- 模拟场景弹窗 -->
+        <div id="simulate-modal" class="modal">
+            <div class="modal-content modal-large">
+                <button class="modal-close">&times;</button>
+                <div id="simulate-detail"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data/concepts.js"></script>
+    <script src="data/scenarios.js"></script>
+    <script src="data/quotes.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/learn.js"></script>
+    <script src="js/diagnosis.js"></script>
+    <script src="js/simulate.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>
